@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cao Frontier AI Lab — Quantum Chemistry &amp; Autonomous Verification</title>
+  <meta name="description" content="Independent research lab focused on computational quantum chemistry, automated transition-state validation, machine-learning interatomic potentials, and deterministic synthesis benchmarks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --text: #1c1917;
+      --muted: #57534e;
+      --subtle: #78716c;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 250, 249, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      max-width: 740px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin: 0 0 24px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .repo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .repo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      transition: border-color 0.15s ease;
+    }
+
+    .repo:hover {
+      border-color: var(--border-strong);
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+
+    .repo-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .repo p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .metrics {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .challenge-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 24px 26px;
+    }
+
+    .challenge-box p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .challenge-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .challenge-box strong {
+      color: var(--text);
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      font-size: 13.5px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 36px; }
+      section { padding: 36px 0; }
+      .nav-links { gap: 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Cao Frontier AI Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#focus">Research</a>
+        <a href="#benchmarks">Harnesses</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Independent Quantum Chemistry &amp; AI Lab</span>
+      <h1>Autonomous verification and discovery for quantum chemistry &amp; reaction pathways.</h1>
+      <p class="lead">
+        Cao Frontier AI Lab builds deterministic quantum-chemistry verification harnesses, machine-learning interatomic potential workflows, and expert-curated synthesis benchmarks for long-horizon scientific agents.
+      </p>
+      <div class="meta-row">
+        <span>Lead: Xiangyu Cao</span>
+        <span>GitHub: <a href="https://github.com/Umbrellasoldier" target="_blank" rel="noopener">github.com/Umbrellasoldier</a></span>
+        <span>Contact: <a href="mailto:founder@cao-frontier-ai-lab.com">founder@cao-frontier-ai-lab.com</a></span>
+      </div>
+    </section>
+
+    <section id="focus">
+      <h2 class="section-title">Research Pillars</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Transition-State Verification</h3>
+          <p>Closed-loop saddle-point optimization, Hessian imaginary-mode checks, bidirectional IRC tracing, and automated DFT/ORCA failure diagnostics.</p>
+        </div>
+        <div class="pillar">
+          <h3>ML Interatomic Potentials</h3>
+          <p>Modular ASE workflows combining MACE, SchNetPack/PaiNN, and Δ-learning corrections for energy/force decomposition and vibrational analysis.</p>
+        </div>
+        <div class="pillar">
+          <h3>Verified Reaction Benchmarks</h3>
+          <p>Reproducible, deterministic evaluators for multi-step retrosynthesis graphs and Transition1x molecular-graph transition-state prediction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <h2 class="section-title">Open-Source Harnesses &amp; Benchmarks</h2>
+      <div class="repo-list">
+        <article class="repo">
+          <div class="repo-header">
+            <a class="repo-name" href="https://github.com/Umbrellasoldier/transition-state_validation_pipeline" target="_blank" rel="noopener">transition-state_validation_pipeline ↗</a>
+            <span class="tag">ORCA / IRC Verification</span>
+          </div>
+          <p>
+            End-to-end TSDiff-style validation pipeline for generated transition-state candidates: TS optimization, frequency analysis with single-imaginary-mode verification, forward/backward IRC, endpoint geometry optimization, and reactant/product graph connectivity checks with structured failure logging.
+          </p>
+          <div class="metrics">
+            <span>Backend: Real ORCA runner + mock test suite</span>
+            <span>Output: Structured candidate &amp; reaction telemetry</span>
+          </div>
+        </article>
+
+        <article class="repo">
+          <div class="repo-header">
+            <a class="repo-name" href="https://github.com/Umbrellasoldier/Janus-TS" target="_blank" rel="noopener">Janus-TS ↗</a>
+            <span class="tag">Transition1x / MoleCode-TS</span>
+          </div>
+          <p>
+            Discretized transition-state molecular graph prediction from reactant and product graphs using the <code>MoleCode-TS/v1</code> representation and deterministic beam search, evaluated across 996 held-out Transition1x test reactions.
+          </p>
+          <div class="metrics">
+            <span>Connectivity: 60.94% @1 · 84.34% @10</span>
+            <span>Exact: 47.39% @1 · 74.20% @10</span>
+            <span>Edge F1: 0.9920 @10</span>
+          </div>
+        </article>
+
+        <article class="repo">
+          <div class="repo-header">
+            <a class="repo-name" href="https://github.com/Umbrellasoldier/mliap_ase" target="_blank" rel="noopener">mliap_ase ↗</a>
+            <span class="tag">MLIP / ASE Utilities</span>
+          </div>
+          <p>
+            Reproducible ASE workflow utilities for machine-learning interatomic potentials (MACE, SchNetPack/PaiNN) featuring <code>base + delta</code> energy/force composition, finite-difference Hessian checks, imaginary-mode TS validation, and NVE Velocity Verlet MD.
+          </p>
+          <div class="metrics">
+            <span>Artifacts: resolved.yaml, events.jsonl, summary.json</span>
+            <span>Decomposition: energy &amp; force provenance</span>
+          </div>
+        </article>
+
+        <article class="repo">
+          <div class="repo-header">
+            <a class="repo-name" href="https://github.com/Umbrellasoldier/ExpertRoutes-FJC" target="_blank" rel="noopener">ExpertRoutes-FJC ↗</a>
+            <span class="tag">Retrosynthesis Benchmark</span>
+          </div>
+          <p>
+            Deterministic RDKit benchmark and evaluator for recovering expert-curated multi-step synthesis routes across JMC, FDA, and Chematica reference sets.
+          </p>
+          <div class="metrics">
+            <span>94 expert-annotated targets</span>
+            <span>570 reaction records</span>
+            <span>85 complete reference graphs</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="challenge">
+      <h2 class="section-title">Current Frontier Problem</h2>
+      <div class="challenge-box">
+        <p>
+          <strong>Long-horizon autonomous quantum-chemistry workflows:</strong> Bridging fast MLIP proposals with converged ab-initio DFT/ORCA transition states and verified IRC paths requires multi-day iterative debugging—recovering SCF/geometry convergence failures, correcting spurious imaginary modes, repairing broken active spaces or input decks, and reconciling graph connectivity across coupled reaction steps.
+        </p>
+        <p>
+          Our open verification harnesses provide deterministic physical ground truth at every step, enabling systematic evaluation and structured failure telemetry for next-generation scientific reasoning models.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Collaboration &amp; Contact</h2>
+      <p style="color: var(--muted); margin: 0;">
+        For research collaborations, benchmark access, or frontier model evaluation partnerships, reach out to
+        <a href="mailto:founder@cao-frontier-ai-lab.com">founder@cao-frontier-ai-lab.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Cao Frontier AI Lab</span>
+    <span>cao-frontier-ai-lab.com</span>
+  </footer>
+</body>
+</html>
